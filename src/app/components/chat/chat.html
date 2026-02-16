@@ -1,0 +1,48 @@
+<!-- Contenedor principal del chat que ocupa toda la pantalla -->
+
+<div class="chat-container">
+  <header class="chat-header">
+    <div class="user-info">
+      <img src="https://wallpapers.com/images/hd/profile-picture-6txaeeaywjdmuu28.jpg" alt="imagen del usuario"
+      class="user-avatar"
+      (error)="manejoErrorimagen()">
+      <div class="user-details">
+        <h2 class="user-name">{{nombre}}</h2>
+        <p class="user-email">{{email}}</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button
+            class="logout-btn"
+            (click)="cerrarSesion()">
+            salir</button>
+    </div>
+  </header>
+
+  <main class="chat-messages">
+<!--validacion en caso de que no haya mensajes-->
+    @if(mensajes.length=== 0 && !cargandoHistorial ){
+      <div class="welcome-message">
+        <div class="welcome-content">
+          <div class="welcome-icon">🤖</div>
+          <h2>¡Hola soy tu asistente virtual!</h2>
+          <p>En que puedo ayudarte?</p>
+          <p class="welcome-tip"><strong>consejo</strong> se especifico en tus preguntas para obtener mejores resultados    </p>
+
+        </div>       
+      </div>
+    }
+      <!--en caso de que si haya mensajes-->
+
+      @if(cargandoHistorial){
+        <div class="loading-history">
+          <div class="loading-spinner"></div>
+          <p>Cargando historial de conversaciones</p>
+        </div>
+      }
+      <!--lista de mesajes dependiendo el tipo (usuario o asistente)-->
+
+  </main>
+</div>
+
